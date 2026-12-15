@@ -24,6 +24,7 @@ Rondache Bash Alert adds a lightweight, customizable visual indicator to your Ru
 - Pulses red when maximum charges are reached.
 - Automatically resets as charges are consumed after using Shield Bash.
 - Customizable overlay positioning.
+- Optional compact infobox that shows the current charge count instead of the overlay.
 - Optional pulsing animation.
 - Option to hide the inactive indicator.
 

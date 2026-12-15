@@ -8,19 +8,19 @@ def pluginMainClass = 'com.rondachealert.DevLauncher'
 
 dependencies {
     compileOnly group: 'net.runelite', name: 'client', version: runeLiteVersion
+
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+
     testImplementation group: 'net.runelite', name: 'client', version: runeLiteVersion
+    testImplementation 'junit:junit:4.13.2'
 }
 group = 'com.rondachealert'
-version = '0.3.0'
+version = '0.4.0'
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release.set(11) }
 tasks.register('run', JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = pluginMainClass
     jvmArgs '-ea'
-    if (org.gradle.internal.os.OperatingSystem.current().isMacOsX()) {
-        // RuneLite's macOS fullscreen adapter needs access to com.apple.eawt
-        jvmArgs '--add-exports=java.desktop/com.apple.eawt=ALL-UNNAMED'
-    }
     args '--developer-mode', '--debug'
-    jvmArgs "-ea"
 }
